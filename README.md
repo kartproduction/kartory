@@ -4,7 +4,7 @@ Illustrated books that pair art with social issues such as race, displacement, a
 
 **Website:** https://kartproduction.github.io/kartory/
 
-> **Free to read, not to copy.** The books are free to download as PDFs. Please don't sell, re-upload, or change them. See [License](#license).
+> **Free to read and print, not to sell or copy.** The books are free to download as PDFs. Please don't sell, re-upload, or change them. See [License](#license).
 
 ---
 
@@ -27,7 +27,7 @@ All four titles are free to download as PDFs, with no account required.
 
 ## What's on the site
 
-- **Books:** each title with a "Read more" page
+- **Books:** each title with a short description that expands with "Read more"
 - **Downloads:** a PDF download for every book
 - **Kart Production:** a link to the parent studio
 - **About:** the mission and vision
@@ -35,14 +35,15 @@ All four titles are free to download as PDFs, with no account required.
 
 ## How it was made
 
-A static website hosted on GitHub Pages, with a responsive layout.
+A static website hosted on GitHub Pages, with a responsive layout, a mobile menu, and a light and dark theme toggle. The book PDFs are in `files/` and the cover images are in `images/`.
 
 ## License
 
-Copyright (c) 2019-2026 Kart Production. All rights reserved.
+Copyright (c) 2019-2026 Khada N. Acharya (Kart Production). All rights reserved.
 
-- The PDFs are free to download and read for personal, family, or classroom use, as long as they are kept complete and unchanged.
-- Please don't sell them, upload them to other websites or stores, translate or adapt them, or republish any part of them without written permission.
+- The PDFs are free to download, print, and read for personal, family, or classroom use, as long as they are kept complete and unchanged.
+- Please don't sell them (in digital or printed form), upload them to other websites or stores, translate or adapt them, or republish any part of them without written permission.
+- The names Kartory and Kart Production, and the Kartory logo, may not be used for other projects without written permission.
 - You may quote short excerpts for review, criticism, teaching, or research, if you credit "Kartory by Kart Production" and link to the original page.
 
 See [LICENSE](LICENSE) for the full terms.
