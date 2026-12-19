@@ -1,1318 +1,1016 @@
 <!DOCTYPE html>
-<!-- © 2019–2026 Khada N. Acharya (Kart Production). All rights reserved. Do not sell, re-upload or change the books. Official site: https://kartproduction.github.io/kartory/ -->
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kartory pairs illustration with real social issues — race, displacement, kindness — so readers feel a truth before they can argue with it.">
-<meta name="theme-color" content="#efe8d8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1e17" media="(prefers-color-scheme: dark)">
-<title>Kartory — Change Begins Here</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #efe8d8;
-    --ink: #23291f;
-    --ink-soft: #4a4f42;
-    --marigold: #c9852b;
-    --berry: #8c2f3a;
-    --sage: #5c6b4f;
-    --line: rgba(35, 41, 31, 0.14);
-    --shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
-    --radius: 3px;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --header-h: 72px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #1b1e17;
-      --ink: #ece4d2;
-      --ink-soft: #b9b39f;
-      --line: rgba(236, 228, 210, 0.16);
-      --shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --paper: #1b1e17;
-    --ink: #ece4d2;
-    --ink-soft: #b9b39f;
-    --line: rgba(236, 228, 210, 0.16);
-    --shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-  }
-
-  :root[data-theme="light"] {
-    --paper: #efe8d8;
-    --ink: #23291f;
-    --ink-soft: #4a4f42;
-    --line: rgba(35, 41, 31, 0.14);
-    --shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Work Sans', system-ui, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  h1, h2, h3, .display {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-  }
-
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  /* —— Header —— */
-  header.site {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 26px;
-    padding: calc(18px + env(safe-area-inset-top, 0px)) 28px 18px;
-    max-width: 1080px;
-    margin: 0 auto;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.25s var(--ease);
-  }
-
-  header.site.scrolled {
-    border-bottom-color: var(--line);
-  }
-
-  .wordmark {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 700;
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-
-  nav.site {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    margin-left: auto;
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .menu-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .menu-toggle:hover,
-  .menu-toggle:focus-visible {
-    color: var(--ink);
-    border-color: var(--ink-soft);
-  }
-
-  .menu-toggle svg { width: 18px; height: 18px; }
-  .menu-toggle .icon-close { display: none; }
-  header.site.open .menu-toggle .icon-open { display: none; }
-  header.site.open .menu-toggle .icon-close { display: block; }
-
-  nav.site a {
-    text-decoration: none;
-    position: relative;
-    padding: 4px 0;
-    transition: color 0.2s ease;
-  }
-
-  nav.site a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1.5px;
-    background: var(--marigold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s var(--ease);
-  }
-
-  nav.site a:hover,
-  nav.site a:focus-visible {
-    color: var(--ink);
-  }
-
-  nav.site a:hover::after,
-  nav.site a:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .theme-toggle:hover,
-  .theme-toggle:focus-visible {
-    color: var(--ink);
-    border-color: var(--ink-soft);
-  }
-
-  .theme-toggle svg { width: 18px; height: 18px; }
-  .theme-toggle .icon-sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-  :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
-    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
-  }
-
-  /* —— Hero —— */
-  .hero {
-    padding: 64px 28px 88px;
-    max-width: 1080px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 52px;
-    align-items: center;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.35rem, 5vw, 3.55rem);
-    line-height: 1.05;
-    margin: 0 0 20px;
-  }
-
-  .hero p.lede {
-    font-size: 1.12rem;
-    color: var(--ink-soft);
-    max-width: 44ch;
-    margin: 0 0 28px;
-    line-height: 1.55;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 13px 26px;
-    border-radius: var(--radius);
-    background: var(--ink);
-    color: var(--paper);
-    text-decoration: none;
-    font-size: 0.94rem;
-    font-weight: 500;
-    border: 1.5px solid var(--ink);
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-
-  .btn:hover,
-  .btn:focus-visible {
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .btn:active { transform: scale(0.98); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--ink);
-  }
-
-  .btn-ghost:hover,
-  .btn-ghost:focus-visible {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .hero-art {
-    position: relative;
-    height: 360px;
-  }
-
-  .card-stack {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-
-  .jacket {
-    position: absolute;
-    width: 170px;
-    height: 255px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    transition: transform 0.4s var(--ease);
-    background: #1a1a1a;
-  }
-
-  .jacket img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .jacket:hover { transform: translateY(-6px) rotate(0deg) !important; z-index: 5; }
-
-  .jacket.j1 {
-    top: 8%;
-    left: 6%;
-    transform: rotate(-7deg);
-    z-index: 2;
-  }
-
-  .jacket.j2 {
-    top: 0;
-    left: 34%;
-    transform: rotate(4deg);
-    z-index: 3;
-  }
-
-  .jacket.j3 {
-    top: 22%;
-    left: 20%;
-    transform: rotate(-1deg);
-    z-index: 1;
-  }
-
-  /* —— Sections —— */
-  section {
-    padding: 72px 28px;
-    border-top: 1px solid var(--line);
-  }
-
-  section .wrap { padding: 0; }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 24px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-  }
-
-  .section-head h2 {
-    font-size: clamp(1.6rem, 3vw, 1.95rem);
-    margin: 0;
-  }
-
-  .section-head p {
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 34ch;
-    font-size: 0.98rem;
-  }
-
-  /* —— Books —— */
-  .books {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-  }
-
-  .book {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    background: color-mix(in srgb, var(--paper) 92%, var(--ink) 4%);
-    transition: border-color 0.25s ease, transform 0.25s var(--ease);
-  }
-
-  .book:hover {
-    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
-    transform: translateY(-3px);
-  }
-
-  .book .cover {
-    height: 260px;
-    padding: 0;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  }
-
-  .book .cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .book .body {
-    padding: 20px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .book .body p {
-    color: var(--ink-soft);
-    font-size: 0.93rem;
-    margin: 0 0 16px;
-    flex: 1;
-  }
-
-  .book .body .book-year {
-    font-size: 0.8rem;
-    color: var(--ink-soft);
-    opacity: 0.85;
-    margin: 0 0 8px;
-  }
-
-  .book .body .book-more {
-    margin-top: 12px;
-  }
-
-  .book .body .book-more p {
-    margin-bottom: 14px;
-  }
-
-  .book .body .book-more[hidden] {
-    display: none;
-  }
-
-  .read-more-btn {
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: gap 0.2s ease;
-    margin-top: 4px;
-  }
-
-  .read-more-btn:hover,
-  .read-more-btn:focus-visible {
-    gap: 8px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .btn-sm {
-    padding: 10px 18px;
-    font-size: 0.88rem;
-  }
-
-  /* —— Downloads (inline) —— */
-  .download-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .download-card {
-    display: grid;
-    grid-template-columns: 48px 1fr auto;
-    gap: 20px;
-    align-items: center;
-    padding: 18px 20px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--paper) 94%, var(--ink) 3%);
-    transition: border-color 0.25s ease, transform 0.25s var(--ease);
-  }
-
-  .download-card:hover {
-    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
-    transform: translateY(-2px);
-  }
-
-  .download-card .swatch {
-    width: 52px;
-    height: 68px;
-    border-radius: 2px;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    overflow: hidden;
-    background: color-mix(in srgb, var(--ink) 8%, var(--paper));
-  }
-
-  .download-card .swatch img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-
-  .download-card h3 {
-    font-size: 1.12rem;
-    margin: 0 0 4px;
-  }
-
-  .download-card p {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-    max-width: 48ch;
-  }
-
-  .download-card .btn {
-    padding: 10px 18px;
-    font-size: 0.88rem;
-    white-space: nowrap;
-  }
-
-  .download-card .btn svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  /* —— About —— */
-  .about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
-  }
-
-  .about > div:first-child h2 {
-    font-size: clamp(1.55rem, 3vw, 1.9rem);
-    margin: 0 0 18px;
-  }
-
-  .about > div:first-child p {
-    color: var(--ink-soft);
-    max-width: 48ch;
-    margin: 0;
-    font-size: 1.02rem;
-  }
-
-  .values {
-    display: grid;
-    gap: 22px;
-  }
-
-  .value {
-    padding-left: 18px;
-    border-left: 2.5px solid var(--marigold);
-  }
-
-  .value h3 {
-    margin: 0 0 5px;
-    font-size: 1.08rem;
-  }
-
-  .value p {
-    margin: 0;
-    font-size: 0.93rem;
-    color: var(--ink-soft);
-  }
-
-  /* —— Pillars —— */
-  .pillars {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
-  }
-
-  .pillar {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 28px;
-    transition: border-color 0.25s ease;
-  }
-
-  .pillar:hover {
-    border-color: color-mix(in srgb, var(--marigold) 55%, var(--line));
-  }
-
-  .pillar .eyebrow {
-    color: var(--marigold);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .pillar h3 {
-    margin: 0 0 12px;
-    font-size: 1.28rem;
-  }
-
-  .pillar p {
-    margin: 0;
-    color: var(--ink-soft);
-    max-width: 42ch;
-    font-size: 0.96rem;
-  }
-
-  /* —— Quote —— */
-  .quote-strip {
-    padding: 64px 28px;
-    background: var(--ink);
-    color: var(--paper);
-    border-top: none;
-  }
-
-  .quote-strip .wrap {
-    max-width: 720px;
-  }
-
-  .quote-strip blockquote {
-    margin: 0;
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-    font-weight: 400;
-    line-height: 1.4;
-  }
-
-  .quote-strip cite {
-    display: block;
-    margin-top: 18px;
-    font-style: normal;
-    font-size: 0.9rem;
-    opacity: 0.7;
-    font-family: 'Work Sans', system-ui, sans-serif;
-  }
-
-  /* —— Footer / Contact —— */
-  footer.site {
-    padding: 64px 28px 56px;
-  }
-
-  footer.site .section-head {
-    margin-bottom: 32px;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    gap: 48px;
-    align-items: start;
-  }
-
-  .contact-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 20px;
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .field.full { grid-column: 1 / -1; }
-
-  .field label {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-
-  .field input,
-  .field textarea {
-    background: transparent;
-    border: none;
-    border-bottom: 1.5px solid var(--line);
-    padding: 10px 2px;
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 0.97rem;
-    border-radius: 0;
-    width: 100%;
-    transition: border-color 0.2s ease;
-  }
-
-  .field textarea {
-    min-height: 96px;
-    resize: vertical;
-    line-height: 1.45;
-  }
-
-  .field input:focus,
-  .field textarea:focus {
-    outline: none;
-    border-bottom-color: var(--marigold);
-  }
-
-  .field input:focus-visible,
-  .field textarea:focus-visible {
-    outline: 2px solid var(--marigold);
-    outline-offset: 3px;
-  }
-
-  .form-actions {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
-  .form-status {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    min-height: 1.3em;
-  }
-
-  .form-status.ok { color: var(--sage); }
-  .form-status.err { color: var(--berry); }
-
-  .contact-meta {
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  .contact-meta a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .contact-meta .loc {
-    margin-top: 8px;
-    display: block;
-  }
-
-  .contact-meta .phone {
-    display: block;
-    margin-top: 8px;
-  }
-
-  .mail-fallback {
-    grid-column: 1 / -1;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px 18px;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-
-  .mail-fallback[hidden] { display: none; }
-  .mail-fallback p { margin: 0 0 10px; }
-
-  .mail-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-
-  .mail-options a,
-  .mail-options button {
-    font: inherit;
-    color: var(--ink);
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .mail-options a:hover,
-  .mail-options button:hover { color: var(--marigold); }
-
-  .copy {
-    color: var(--ink-soft);
-    font-size: 0.85rem;
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* —— Focus & reduced motion —— */
-  :focus-visible {
-    outline: 2px solid var(--marigold);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
-  }
-
-  /* —— Responsive —— */
-  @media (max-width: 900px) {
-    .books { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 760px) {
-    header.site {
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px;
-    }
-
-    .menu-toggle { display: inline-flex; }
-
-    nav.site {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-      margin-left: 0;
-      padding: 4px 20px 12px;
-      font-size: 1rem;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    header.site.open nav.site { display: flex; }
-
-    nav.site a {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    nav.site a:last-child { border-bottom: none; }
-    nav.site a::after { display: none; }
-
-    .header-actions { margin-left: auto; }
-
-    .hero {
-      grid-template-columns: 1fr;
-      padding: 40px 20px 56px;
-      gap: 36px;
-    }
-
-    .hero-art {
-      height: 280px;
-      order: -1;
-    }
-
-    .jacket {
-      width: 150px;
-      height: 220px;
-      padding: 14px;
-    }
-
-    .jacket .t { font-size: 0.98rem; }
-
-    section { padding: 52px 20px; }
-
-    .books { grid-template-columns: 1fr; gap: 18px; }
-    .about { grid-template-columns: 1fr; gap: 36px; }
-    .pillars { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-    .contact-form { grid-template-columns: 1fr; }
-
-    .download-card {
-      grid-template-columns: 40px 1fr;
-      gap: 14px 16px;
-    }
-
-    .download-card .btn {
-      grid-column: 2;
-      justify-self: start;
-    }
-
-    .quote-strip { padding: 48px 20px; }
-    footer.site { padding: 48px 20px 44px; }
-  }
-
-</style>
-<meta name="author" content="Kart Production">
-<meta name="copyright" content="© 2019–2026 Khada N. Acharya">
-<link rel="canonical" href="https://kartproduction.github.io/kartory/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Kartory — Change Begins Here">
-<meta property="og:description" content="Illustrated books that pair art with social issues. Free to download and read.">
-<meta property="og:url" content="https://kartproduction.github.io/kartory/">
-<meta property="og:image" content="https://kartproduction.github.io/kartory/images/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%238c2f3a'/%3E%3Ctext x='50' y='72' font-size='68' font-weight='700' text-anchor='middle' font-family='Georgia,serif' fill='%23efe8d8'%3EK%3C/text%3E%3C/svg%3E">
-</head>
-<body>
-
-<header class="site" id="top">
-  <a href="#top" class="wordmark">Kartory</a>
-  <nav class="site" id="siteNav" aria-label="Primary">
-    <a href="https://kartproduction.github.io/kart/" target="_blank" rel="noopener">Kart Production</a>
-    <a href="#books">Books</a>
-    <a href="#downloads">Downloads</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-      </svg>
-    </button>
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18"/>
-      </svg>
-    </button>
-  </div>
-</header>
-
-<section class="hero">
-  <div>
-    <h1>Stories that make truth impossible to look away from.</h1>
-    <p class="lede">Kartory pairs illustration with real social issues — race, displacement, kindness — so readers feel a truth before they can argue with it.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#books">Read our books</a>
-      <a class="btn btn-ghost" href="#downloads">Free PDF downloads</a>
-    </div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="card-stack">
-      <div class="jacket j1"><img src="images/silence-in-the-world.webp" width="600" height="849" alt=""></div>
-      <div class="jacket j2"><img src="images/the-kindness-wonderland.webp" width="600" height="849" alt=""></div>
-      <div class="jacket j3"><img src="images/visual-land.webp" width="600" height="958" alt=""></div>
-    </div>
-  </div>
-</section>
-
-<section id="books">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Featured books</h2>
-      <p>Illustrated stories built to open hard conversations.</p>
-    </div>
-    <div class="books">
-      <article class="book b1" id="book-silence">
-        <div class="cover"><img src="images/silence-in-the-world.webp" width="600" height="849" loading="lazy" alt="Silence in the World: Undefined book cover"></div>
-        <div class="body">
-          <p class="book-year">2019 · Illustrated nonfiction</p>
-          <p>Examines racial injustice and systemic racism in the U.S., built to open conversations people usually avoid.</p>
-          <div class="book-more" hidden>
-            <p><em>Silence in the World: Undefined</em> sheds light on racial injustice in the U.S. Through insightful narratives and thought-provoking analysis, it fosters a deeper understanding of systemic inequalities. It encourages readers to confront uncomfortable truths and engage in meaningful discussions about race and justice — a call to action for awareness and change.</p>
-            <a class="btn btn-sm" href="files/silence-in-the-world.pdf" download target="_blank" rel="noopener">Download PDF</a>
-          </div>
-          <button type="button" class="read-more-btn" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="book b2" id="book-kindness">
-        <div class="cover"><img src="images/the-kindness-wonderland.webp" width="600" height="849" loading="lazy" alt="The Kindness Wonderland book cover"></div>
-        <div class="body">
-          <p class="book-year">2024 · Picture book</p>
-          <p>A refugee girl’s journey teaches readers about compassion and friendship along the way.</p>
-          <div class="book-more" hidden>
-            <p>In <em>The Kindness Wonderland</em>, readers follow a young refugee girl who discovers the power of kindness. Through her adventures she learns how small acts of compassion create ripples of hope. An enchanting tale that inspires children to help others — a story of friendship, displacement, and care.</p>
-            <a class="btn btn-sm" href="files/the-kindness-wonderland.pdf" download target="_blank" rel="noopener">Download PDF</a>
-          </div>
-          <button type="button" class="read-more-btn" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="book b3" id="book-visual">
-        <div class="cover"><img src="images/visual-land.webp" width="600" height="958" loading="lazy" alt="Visual Land book cover"></div>
-        <div class="body">
-          <p class="book-year">2019 · Photo &amp; quote collection</p>
-          <p>Stunning photos paired with quotes that spark imagination, one spread at a time.</p>
-          <div class="book-more" hidden>
-            <p><em>Visual Land</em> is a collection of photographs paired with inspiring quotes. Imagery and words intertwine, igniting imagination and stirring emotions. Each page offers a unique perspective — a journey through the transformative power of visual storytelling.</p>
-            <a class="btn btn-sm" href="files/visual-land.pdf" download target="_blank" rel="noopener">Download PDF</a>
-          </div>
-          <button type="button" class="read-more-btn" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-        </div>
-      </article>
-      <article class="book b4" id="book-baby">
-        <div class="cover"><img src="images/baby-boy.webp" width="600" height="961" loading="lazy" alt="Baby Boy book cover"></div>
-        <div class="body">
-          <p class="book-year">2019 · Children’s picture book</p>
-          <p>A baby cat spreads kindness and makes the world a little better, one page at a time.</p>
-          <div class="book-more" hidden>
-            <p><em>Baby Boy</em> is a heartwarming children’s book about a cat sharing kindness. A gently illustrated tale of compassion and empathy that teaches valuable lessons for young readers — one kind act at a time.</p>
-            <a class="btn btn-sm" href="files/baby-boy.pdf" download target="_blank" rel="noopener">Download PDF</a>
-          </div>
-          <button type="button" class="read-more-btn" aria-expanded="false">Read more <span aria-hidden="true">→</span></button>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="downloads">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Free PDF downloads</h2>
-      <p>All four titles are free to read — no account required.</p>
-    </div>
-    <ul class="download-list">
-      <li class="download-card" data-book="silence">
-        <div class="swatch" aria-hidden="true"><img src="images/silence-in-the-world.webp" width="600" height="849" loading="lazy" alt=""></div>
-        <div>
-          <h3>Silence in the World: Undefined</h3>
-          <p>Examines racial injustice and systemic racism in the U.S., built to open conversations people usually avoid.</p>
-        </div>
-        <a class="btn" href="files/silence-in-the-world.pdf" download target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Download
-        </a>
-      </li>
-      <li class="download-card" data-book="kindness">
-        <div class="swatch" aria-hidden="true"><img src="images/the-kindness-wonderland.webp" width="600" height="849" loading="lazy" alt=""></div>
-        <div>
-          <h3>The Kindness Wonderland</h3>
-          <p>A refugee girl’s journey teaches readers about compassion and friendship along the way.</p>
-        </div>
-        <a class="btn" href="files/the-kindness-wonderland.pdf" download target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Download
-        </a>
-      </li>
-      <li class="download-card" data-book="visual">
-        <div class="swatch" aria-hidden="true"><img src="images/visual-land.webp" width="600" height="958" loading="lazy" alt=""></div>
-        <div>
-          <h3>Visual Land</h3>
-          <p>Stunning photos paired with quotes that spark imagination, one spread at a time.</p>
-        </div>
-        <a class="btn" href="files/visual-land.pdf" download target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Download
-        </a>
-      </li>
-      <li class="download-card" data-book="baby">
-        <div class="swatch" aria-hidden="true"><img src="images/baby-boy.webp" width="600" height="961" loading="lazy" alt=""></div>
-        <div>
-          <h3>Baby Boy</h3>
-          <p>A baby cat spreads kindness and makes the world a little better, one page at a time.</p>
-        </div>
-        <a class="btn" href="files/baby-boy.pdf" download target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Download
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>Captivating stories with a fresh perspective.</h2>
-      <p>We believe stories have the power to change the world. Kartory brings you real stories that present different ways to encounter truth — so you can explore social issues and discover new perspectives, anytime, anywhere.</p>
-    </div>
-    <div class="values">
-      <div class="value">
-        <h3>Truth</h3>
-        <p>We take on hard issues directly, without softening them for comfort.</p>
-      </div>
-      <div class="value">
-        <h3>Authenticity</h3>
-        <p>Whether a story comes from real life or from a fable, we tell it honestly and never for effect.</p>
-      </div>
-      <div class="value">
-        <h3>Impact</h3>
-        <p>We measure success by what changes in a reader, not by copies sold.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="mission">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>What we’re building toward</h2>
-      <p>Two ways we think about the work, side by side.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="eyebrow">Mission</div>
-        <h3>Use real stories to drive real change.</h3>
-        <p>We’re committed to exposing essential truths and diverse perspectives, so every book we publish acts as a catalyst for understanding and action — not just a nice read.</p>
-      </div>
-      <div class="pillar">
-        <div class="eyebrow">Vision</div>
-        <h3>Illustration as a doorway into hard subjects.</h3>
-        <p>We’re building toward a catalogue of young-adult and picture books where the art carries as much of the story as the words — mystery, fantasy, and real-world emotion, told visually.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="quote-strip">
-  <div class="wrap">
-    <blockquote>
-      “Stories have the power to change the world — we bring you the ones that show a different way to encounter the truth.”
-      <cite>— Kartory’s founding belief</cite>
-    </blockquote>
-  </div>
-</section>
-
-<footer class="site" id="contact">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Connect with Kartory</h2>
-      <p>Reach out for inquiries, collaborations, or to bring your creative vision to life — your stories matter to us.</p>
-    </div>
-
-    <div class="contact-grid">
-      <form class="contact-form" id="contactForm" action="mailto:khadanacharya@gmail.com" method="get" enctype="text/plain">
-        <div class="field">
-          <label for="firstName">First name</label>
-          <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
-        </div>
-        <div class="field">
-          <label for="lastName">Last name</label>
-          <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
-        </div>
-        <div class="field full">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-        <div class="field full">
-          <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" required>
-        </div>
-        <div class="field full">
-          <label for="message">Message</label>
-          <textarea id="message" name="body" rows="4" required></textarea>
-        </div>
-        <div class="form-actions">
-          <button class="btn" type="submit">Send message</button>
-          <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
-        </div>
-        <div class="mail-fallback" id="mailFallback" hidden>
-          <p>Didn’t open your email app? Send it with any of these:</p>
-          <div class="mail-options">
-            <a id="mailGmail" href="#" target="_blank" rel="noopener">Gmail</a>
-            <a id="mailOutlook" href="#" target="_blank" rel="noopener">Outlook</a>
-            <a id="mailYahoo" href="#" target="_blank" rel="noopener">Yahoo Mail</a>
-            <a id="mailDefault" href="#">Default email app</a>
-            <button type="button" id="mailCopy">Copy message (iCloud, other)</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="contact-meta">
-        <a href="mailto:khadanacharya@gmail.com">khadanacharya@gmail.com</a>
-        <a class="phone" href="tel:+18023554786">(802) 355-4786</a>
-        <span class="loc">Essex, VT</span>
-      </div>
-    </div>
-
-    <div class="copy">© <span class="yr" data-start="2019">2019–2026</span> Khada N. Acharya. Kartory is a Kart Production project. All rights reserved. Free to download, print and read. Please don't sell (including printed copies), re-upload or change the books.</div>
-  </div>
-</footer>
-
-<script>
-(function () {
-  // Theme toggle with localStorage + system preference
-  const root = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  let stored = null;
-  try { stored = localStorage.getItem('kartory-theme'); } catch (e) {}
-
-  if (stored === 'light' || stored === 'dark') {
-    root.setAttribute('data-theme', stored);
-  }
-
-  function currentTheme() {
-    if (root.getAttribute('data-theme')) return root.getAttribute('data-theme');
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  toggle?.addEventListener('click', function () {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('kartory-theme', next); } catch (e) {}
-  });
-
-  // Sticky header border on scroll
-  const header = document.querySelector('header.site');
-  const onScroll = () => {
-    if (window.scrollY > 8) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Mobile menu
-  const menuBtn = document.getElementById('menuToggle');
-  const nav = document.getElementById('siteNav');
-  function setMenu(open) {
-    header.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  menuBtn?.addEventListener('click', function () {
-    setMenu(!header.classList.contains('open'));
-  });
-  nav?.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setMenu(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
-  });
-  window.matchMedia('(min-width: 761px)').addEventListener('change', function () { setMenu(false); });
-
-  // Read more expand/collapse on book cards
-  document.querySelectorAll('.read-more-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const more = btn.parentElement.querySelector('.book-more');
-      if (!more) return;
-      const open = more.hidden;
-      more.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.innerHTML = open
-        ? 'Show less <span aria-hidden="true">↑</span>'
-        : 'Read more <span aria-hidden="true">→</span>';
-    });
-  });
-
-  // Contact form feedback (mailto fallback)
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('formStatus');
-
-  form?.addEventListener('submit', function (e) {
-    const email = document.getElementById('email')?.value?.trim();
-    const subject = document.getElementById('subject')?.value?.trim();
-    const message = document.getElementById('message')?.value?.trim();
-    const first = document.getElementById('firstName')?.value?.trim();
-    const last = document.getElementById('lastName')?.value?.trim();
-
-    if (!email || !subject || !message || !first || !last) {
-      e.preventDefault();
-      status.textContent = 'Please fill in all fields.';
-      status.className = 'form-status err';
-      return;
-    }
-
-    e.preventDefault();
-
-    const TO = 'khadanacharya@gmail.com';
-    const body = [
-      'Name: ' + first + ' ' + last,
-      'Email: ' + email,
-      '',
-      message
-    ].join('\n');
-
-    const q = encodeURIComponent;
-    const mailto = 'mailto:' + TO + '?subject=' + q(subject) + '&body=' + q(body);
-
-    // Webmail links for people who don't use a desktop email app
-    document.getElementById('mailGmail').href =
-      'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(TO) + '&su=' + q(subject) + '&body=' + q(body);
-    document.getElementById('mailOutlook').href =
-      'https://outlook.live.com/mail/0/deeplink/compose?to=' + q(TO) + '&subject=' + q(subject) + '&body=' + q(body);
-    document.getElementById('mailYahoo').href =
-      'https://compose.mail.yahoo.com/?to=' + q(TO) + '&subject=' + q(subject) + '&body=' + q(body);
-    document.getElementById('mailDefault').href = mailto;
-
-    const copyBtn = document.getElementById('mailCopy');
-    copyBtn.onclick = function () {
-      const text = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + body;
-      const done = function () { copyBtn.textContent = 'Copied — paste it into your email'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your message:', text); });
-      } else {
-        window.prompt('Copy your message:', text);
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartory — Books Worth Holding | Kart Production</title>
+  <meta name="description" content="Kartory is the independent book publishing imprint of Kart Production by Khada N. Acharya — poetry, photography monographs, children's stories, and quiet visual books." />
+
+  <!-- Editorial Typography: Instrument Serif + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            vellum: '#FAF8F4',
+            ink: '#141312',
+            obsidian: '#0C0B0B',
+            binding: '#171615',
+            linen: '#EFECE6',
+          },
+        },
+      },
     };
+  </script>
 
-    document.getElementById('mailFallback').hidden = false;
-    status.textContent = 'Choose how you’d like to send your message below.';
-    status.className = 'form-status ok';
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.25);
+      border-radius: 9999px;
+    }
 
-    // Try the visitor's default email app too
-    window.location.href = mailto;
-  });
-})();
-</script>
+    /* Tactile Paper Dot Matrix */
+    .paper-texture {
+      background-image: radial-gradient(rgba(120, 113, 108, 0.09) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
 
-<script>document.querySelectorAll(".yr").forEach(function(e){var s=+e.dataset.start||2026,y=new Date().getFullYear();e.textContent=y>s?s+"–"+y:s});</script>
+    /* 3D Physical Book Jacket Simulation */
+    .book-stage {
+      perspective: 1200px;
+    }
+    .book-jacket {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow:
+        -6px 8px 18px rgba(0, 0, 0, 0.12),
+        -1px 0 0 rgba(255, 255, 255, 0.25) inset;
+    }
+    .group:hover .book-jacket {
+      transform: rotateY(-12deg) translateY(-6px);
+      box-shadow:
+        -16px 20px 34px rgba(0, 0, 0, 0.18),
+        -2px 0 0 rgba(255, 255, 255, 0.35) inset;
+    }
+    .dark .book-jacket {
+      box-shadow:
+        -8px 12px 24px rgba(0, 0, 0, 0.55),
+        -1px 0 0 rgba(255, 255, 255, 0.08) inset;
+    }
+
+    /* Subtle Spine Crease Effect */
+    .book-spine-crease {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(255, 255, 255, 0.18) 4%,
+        rgba(0, 0, 0, 0.14) 8%,
+        rgba(255, 255, 255, 0.05) 12%,
+        transparent 22%
+      );
+    }
+
+    /* Smooth Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-vellum text-ink dark:bg-obsidian dark:text-stone-100 font-sans antialiased selection:bg-ink selection:text-vellum dark:selection:bg-stone-100 dark:selection:text-obsidian transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-vellum/85 dark:bg-obsidian/85 border-b border-stone-200/70 dark:border-stone-800/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-ink dark:bg-stone-100 transition-transform duration-300 group-hover:rotate-90"></span>
+          <span class="font-serif text-2xl tracking-tight">Kartory</span>
+        </a>
+        <span class="hidden sm:inline-block text-stone-300 dark:text-stone-700">/</span>
+        <a href="https://kartproduction.github.io/kart/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-xs text-stone-500 hover:text-ink dark:hover:text-stone-200 transition-colors">
+          by Kart Production
+        </a>
+      </div>
+
+      <!-- Desktop Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm text-stone-600 dark:text-stone-400">
+        <a href="#catalog" class="hover:text-ink dark:hover:text-white transition-colors">Books</a>
+        <a href="#about" class="hover:text-ink dark:hover:text-white transition-colors">About</a>
+        <a href="#contact" class="hover:text-ink dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="p-2.5 rounded-full border border-stone-200 dark:border-stone-800 hover:bg-stone-200/50 dark:hover:bg-stone-900 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#catalog" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian hover:opacity-90 transition-opacity">
+          <span>Read Books</span>
+        </a>
+
+        <button id="mobile-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full border border-stone-200 dark:border-stone-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-stone-200/80 dark:border-stone-800/80 bg-vellum dark:bg-obsidian px-5 py-4 space-y-2.5">
+      <a href="#catalog" class="mobile-nav-link block py-1.5 text-sm font-medium">Books</a>
+      <a href="#about" class="mobile-nav-link block py-1.5 text-sm font-medium">About &amp; Values</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-sm font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- EDITORIAL HERO -->
+    <section class="paper-texture border-b border-stone-200/70 dark:border-stone-800/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-binding/70 text-xs text-stone-600 dark:text-stone-400 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
+              <span>Kart Production Publishing Imprint · Free Digital Editions</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-[4.5rem] tracking-tight leading-[1.02]">
+              Captivating stories with a <span class="italic text-stone-500 dark:text-stone-400">fresh</span> perspective.
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-xl leading-relaxed font-light">
+              We believe stories have the power to change the world. Kartory brings you real stories that present different ways to encounter truth — so you can explore social issues and discover new perspectives, anytime, anywhere.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-3.5">
+              <a href="#catalog" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian text-sm font-medium hover:opacity-90 transition-all active:scale-95">
+                <span>Explore Books</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button id="random-book-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-stone-300 dark:border-stone-700 text-sm font-medium hover:border-ink dark:hover:border-stone-400 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Open a Random Book</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Featured Book Stack -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div id="hero-featured-card" class="w-full max-w-sm rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-binding/80 backdrop-blur-sm p-6 sm:p-7 shadow-sm">
+              <div class="flex items-center justify-between text-xs text-stone-400 mb-4">
+                <span class="uppercase tracking-widest">Featured Edition</span>
+                <span id="hero-book-index">01 / 04</span>
+              </div>
+
+              <!-- Interactive Cover Preview -->
+              <div class="book-stage flex justify-center py-3">
+                <div id="hero-book-cover" class="book-jacket relative w-44 sm:w-48 aspect-[3/4] rounded-r-xl rounded-l-sm overflow-hidden cursor-pointer border border-stone-200/80 dark:border-stone-700/80">
+                  <img id="hero-book-img" src="https://kartproduction.github.io/kartory/images/visual-land.webp" alt="Visual Land book cover" class="w-full h-full object-cover" />
+                  <div class="book-spine-crease absolute inset-0 pointer-events-none"></div>
+                </div>
+              </div>
+
+              <div class="mt-5 text-center">
+                <span id="hero-book-genre" class="text-[11px] uppercase tracking-widest text-stone-400">Photography</span>
+                <h2 id="hero-book-title" class="mt-1 font-serif text-3xl">Visual Land</h2>
+                <p id="hero-book-tagline" class="mt-1.5 text-xs text-stone-600 dark:text-stone-400 line-clamp-2">
+                  A curated visual journey celebrating stillness, natural light, and unspoken landscapes.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="hero-prev" type="button" aria-label="Previous featured book" class="p-2 rounded-full border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                  </button>
+                  <button id="hero-next" type="button" aria-label="Next featured book" class="p-2 rounded-full border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                  </button>
+                </div>
+                <button id="hero-read-btn" type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian hover:opacity-90 transition-opacity">
+                  Inspect &amp; Read →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE PILLARS (TRUTH / AUTHENTICITY / IMPACT) -->
+    <section class="reveal border-b border-stone-200/70 dark:border-stone-800/70 bg-white/40 dark:bg-binding/20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="pl-5 border-l-2 border-amber-700 dark:border-amber-500">
+            <h2 class="font-serif text-2xl sm:text-3xl">Truth</h2>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              We take on hard issues directly, without softening them for comfort.
+            </p>
+          </div>
+
+          <div class="pl-5 border-l-2 border-amber-700 dark:border-amber-500">
+            <h2 class="font-serif text-2xl sm:text-3xl">Authenticity</h2>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Whether a story comes from real life or from a fable, we tell it honestly and never for effect.
+            </p>
+          </div>
+
+          <div class="pl-5 border-l-2 border-amber-700 dark:border-amber-500">
+            <h2 class="font-serif text-2xl sm:text-3xl">Impact</h2>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              We measure success by what changes in a reader, not by copies sold.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog" class="reveal max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-stone-400">Published Works</span>
+          <h2 class="mt-2 font-serif text-4xl sm:text-5xl tracking-tight">The Kartory Library</h2>
+        </div>
+
+        <!-- Search & Genre Filter Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <input id="catalog-search" type="search" placeholder="Search title, theme..." aria-label="Search books" class="w-full sm:w-56 pl-9 pr-4 py-2 rounded-full text-xs bg-white dark:bg-binding border border-stone-200 dark:border-stone-800 focus:outline-none focus:border-ink dark:focus:border-stone-400 transition-colors" />
+            <svg class="w-3.5 h-3.5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Book genres">
+            <button data-genre="all" class="genre-btn active px-3 py-1.5 rounded-full text-xs font-medium bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian transition-all">
+              All (4)
+            </button>
+            <button data-genre="Photography" class="genre-btn px-3 py-1.5 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-400 transition-all">
+              Photography
+            </button>
+            <button data-genre="Reflection" class="genre-btn px-3 py-1.5 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-400 transition-all">
+              Reflection
+            </button>
+            <button data-genre="Children" class="genre-btn px-3 py-1.5 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-400 transition-all">
+              Children’s
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Books Grid -->
+      <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically from the authentic Kartory book dataset -->
+      </div>
+
+      <div id="catalog-empty" class="hidden text-center py-14 text-sm text-stone-500">
+        No books matched your filter. Try selecting "All" or clearing your search.
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TACTILE BOOKSHELF SPINE VIEW -->
+    <section id="spine-shelf" class="reveal border-y border-stone-200/70 dark:border-stone-800/70 bg-linen/60 dark:bg-binding/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+        <div class="max-w-xl mb-10">
+          <span class="text-xs uppercase tracking-widest text-stone-400">Interactive Shelf</span>
+          <h2 class="mt-2 font-serif text-4xl sm:text-5xl tracking-tight">Pull a volume from the shelf.</h2>
+          <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">
+            Click any spine below to open the edition, read online, or download the PDF.
+          </p>
+        </div>
+
+        <!-- Tactile Spine Shelf Container -->
+        <div class="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-obsidian/80 p-6 sm:p-10">
+          <div id="shelf-spines" class="flex flex-col sm:flex-row items-stretch sm:items-end justify-center gap-3 sm:gap-4 min-h-[260px]">
+            <!-- Spines rendered via JS -->
+          </div>
+
+          <!-- Shelf Surface Ledge -->
+          <div class="hidden sm:block h-3 mt-1 rounded-full bg-gradient-to-b from-stone-200 to-stone-300/70 dark:from-stone-800 dark:to-stone-900 shadow-inner"></div>
+
+          <!-- Live Selected Spine Readout -->
+          <div id="shelf-readout" class="mt-8 pt-6 border-t border-stone-200/80 dark:border-stone-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span id="shelf-meta" class="text-xs font-mono text-stone-400">EDITION 01 · PDF DIGITAL MONOGRAPH</span>
+              <h3 id="shelf-title" class="font-serif text-2xl sm:text-3xl mt-0.5">Visual Land</h3>
+              <p id="shelf-desc" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1 max-w-2xl">
+                A curated visual journey celebrating stillness, light, and unspoken landscapes.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a id="shelf-read-online-btn" href="https://kartproduction.github.io/kartory/files/visual-land.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-xs font-medium bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian hover:opacity-90 transition-opacity">
+                Read Online ↗
+              </a>
+              <a id="shelf-download-btn" href="https://kartproduction.github.io/kartory/files/visual-land.pdf" download class="px-4 py-2.5 rounded-full text-xs font-medium border border-stone-300 dark:border-stone-700 hover:border-ink dark:hover:border-stone-400 transition-colors">
+                Download PDF
+              </a>
+              <button id="shelf-open-btn" type="button" class="px-4 py-2.5 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors">
+                Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / WHAT WE'RE BUILDING TOWARD (MISSION & VISION) -->
+    <section id="about" class="reveal max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-stone-400">About Kartory</span>
+          <h2 class="mt-2 font-serif text-4xl sm:text-5xl tracking-tight">What we’re building toward</h2>
+        </div>
+        <p class="text-sm text-stone-600 dark:text-stone-400 max-w-xs">
+          Two ways we think about the work, side by side.
+        </p>
+      </div>
+
+      <!-- Mission & Vision Side-by-Side Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+        <div class="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-binding p-8 sm:p-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">Mission</span>
+          <h3 class="mt-3 font-serif text-3xl sm:text-4xl tracking-tight leading-snug">
+            Use real stories to drive real change.
+          </h3>
+          <p class="mt-4 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+            We’re committed to exposing essential truths and diverse perspectives, so every book we publish acts as a catalyst for understanding and action — not just a nice read.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-binding p-8 sm:p-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">Vision</span>
+          <h3 class="mt-3 font-serif text-3xl sm:text-4xl tracking-tight leading-snug">
+            Illustration as a doorway into hard subjects.
+          </h3>
+          <p class="mt-4 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+            We’re building toward a catalogue of young-adult and picture books where the art carries as much of the story as the words — mystery, fantasy, and real-world emotion, told visually.
+          </p>
+        </div>
+      </div>
+
+      <!-- Founder & Imprint Context Bar -->
+      <div class="rounded-2xl border border-stone-200/80 dark:border-stone-800/80 bg-linen/50 dark:bg-binding/40 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs uppercase tracking-widest text-stone-400 mb-1">Published by Kart Production</p>
+          <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
+            Created by <strong class="font-medium text-ink dark:text-stone-100">Khada N. Acharya</strong> in Essex, Vermont — uniting photography, graphic design, and thoughtful writing into independent books open to readers everywhere.
+          </p>
+        </div>
+        <a href="https://kartproduction.github.io/kart/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stone-300 dark:border-stone-700 text-xs font-medium hover:border-ink dark:hover:border-stone-400 transition-colors">
+          <span>Explore Kart Production</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="reveal border-t border-stone-200/70 dark:border-stone-800/70 bg-linen/50 dark:bg-binding/30">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Direct Contact Info -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-stone-400">Contact</span>
+              <h2 class="mt-2 font-serif text-4xl sm:text-5xl tracking-tight">Get in touch with us.</h2>
+              <p class="mt-3 font-medium text-base text-ink dark:text-stone-200">
+                Share a note with the publisher.
+              </p>
+              <p class="mt-1.5 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
+                Have thoughts on one of our editions, a print inquiry, or a creative collaboration idea? Reach out directly to Khada N. Acharya.
+              </p>
+
+              <div class="mt-8 space-y-3 text-sm">
+                <div class="flex items-center justify-between p-3.5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-obsidian">
+                  <div>
+                    <span class="block text-xs text-stone-400">Email</span>
+                    <a href="mailto:khadanacharya@gmail.com" class="font-medium hover:underline">khadanacharya@gmail.com</a>
+                  </div>
+                  <button id="copy-email-btn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-900 hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-obsidian">
+                  <div>
+                    <span class="block text-xs text-stone-400">Phone</span>
+                    <a href="tel:8023554786" class="font-medium hover:underline">(802) 355-4786</a>
+                  </div>
+                  <button id="copy-phone-btn" type="button" class="text-xs px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-900 hover:bg-stone-200 dark:hover:bg-stone-800 transition-colors">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="p-3.5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-obsidian">
+                  <span class="block text-xs text-stone-400">Studio</span>
+                  <span class="font-medium">Essex, Vermont · Kart Production</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-wrap gap-2.5 text-xs font-medium">
+              <a href="https://kartproduction.github.io/kart/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-stone-200 dark:border-stone-800 hover:border-ink dark:hover:border-stone-400 transition-colors">Kart Production</a>
+              <a href="https://kartproduction.github.io/kasign" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-stone-200 dark:border-stone-800 hover:border-ink dark:hover:border-stone-400 transition-colors">Kasign</a>
+              <a href="https://instagram.com/khadanacharya" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-stone-200 dark:border-stone-800 hover:border-ink dark:hover:border-stone-400 transition-colors">Instagram</a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Composer -->
+          <div class="lg:col-span-7">
+            <form id="kartory-contact-form" class="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-obsidian p-6 sm:p-9 shadow-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="reader-name" class="block text-xs font-medium text-stone-500 mb-1.5">Your name</label>
+                  <input id="reader-name" type="text" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-vellum dark:bg-binding border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:border-ink dark:focus:border-stone-400 transition-colors" />
+                </div>
+                <div>
+                  <label for="reader-email" class="block text-xs font-medium text-stone-500 mb-1.5">Email</label>
+                  <input id="reader-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-vellum dark:bg-binding border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:border-ink dark:focus:border-stone-400 transition-colors" />
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label for="reader-subject" class="block text-xs font-medium text-stone-500 mb-1.5">Topic</label>
+                <select id="reader-subject" class="w-full px-4 py-3 rounded-xl bg-vellum dark:bg-binding border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:border-ink dark:focus:border-stone-400 transition-colors">
+                  <option value="Reader Note / Book Feedback">Reader Note / Book Feedback</option>
+                  <option value="Print or Edition Inquiry">Print or Edition Inquiry</option>
+                  <option value="Illustration / Story Collaboration">Illustration / Story Collaboration</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="mt-4">
+                <label for="reader-message" class="block text-xs font-medium text-stone-500 mb-1.5">Message</label>
+                <textarea id="reader-message" rows="4" required placeholder="Share your thoughts on a book or send a message..." class="w-full px-4 py-3 rounded-xl bg-vellum dark:bg-binding border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:border-ink dark:focus:border-stone-400 transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="px-6 py-3 rounded-full bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian text-sm font-medium hover:opacity-90 transition-all active:scale-95">
+                  Send Message
+                </button>
+                <span class="text-xs text-stone-400">Direct to khadanacharya@gmail.com</span>
+              </div>
+
+              <!-- Multi-provider email fallback drawer -->
+              <div id="kartory-mail-drawer" class="hidden mt-6 pt-6 border-t border-stone-200 dark:border-stone-800">
+                <p class="text-xs text-stone-600 dark:text-stone-400 mb-3">
+                  Opening your email app to send this to <strong class="text-ink dark:text-stone-200">khadanacharya@gmail.com</strong>. Or choose a webmail provider:
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <a id="k-gmail" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Gmail</a>
+                  <a id="k-outlook" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Outlook</a>
+                  <a id="k-yahoo" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Yahoo</a>
+                  <a id="k-default" href="#" class="px-3.5 py-2 rounded-full text-xs font-medium border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Default mail app</a>
+                  <button id="k-copy-msg" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian hover:opacity-90 transition-opacity">
+                    Copy message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="border-t border-stone-200/70 dark:border-stone-800/70 py-10 px-5 sm:px-8 text-xs text-stone-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-medium text-ink dark:text-stone-200">© <span class="yr" data-start="2019">2019–2026</span> Kartory · An Imprint of Kart Production</p>
+        <p class="mt-1 text-stone-400">Essex, Vermont · Photography, Design, Music, Film &amp; Book Publishing</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://kartproduction.github.io/kart/" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-200 transition-colors">Kart Production ↗</a>
+        <a href="https://kartproduction.github.io/kasign" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-200 transition-colors">Kasign ↗</a>
+        <a href="https://khadanacharya.carrd.co" target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-200 transition-colors">Founder ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE BOOK EDITION READER & INSPECTOR MODAL -->
+  <div id="book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-book-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-vellum dark:bg-binding border border-stone-200 dark:border-stone-800 shadow-2xl">
+      <!-- Modal Top Bar -->
+      <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-vellum/90 dark:bg-binding/90 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800/70">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-book-genre" class="text-[11px] font-medium px-3 py-1 rounded-full bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300"></span>
+          <span id="modal-book-size" class="text-xs font-mono text-stone-400"></span>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close book inspector" class="p-2 rounded-full border border-stone-200 dark:border-stone-700 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Cover Artwork -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="book-stage w-full max-w-[240px]">
+            <div class="book-jacket relative aspect-[3/4] rounded-r-xl rounded-l-sm overflow-hidden border border-stone-200 dark:border-stone-700">
+              <img id="modal-book-cover" src="" alt="" class="w-full h-full object-cover" />
+              <div class="book-spine-crease absolute inset-0 pointer-events-none"></div>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] text-stone-400 text-center">
+            Published by Kartory · Author: Khada N. Acharya
+          </p>
+        </div>
+
+        <!-- Book Details & Actions -->
+        <div class="md:col-span-7 flex flex-col justify-between">
+          <div>
+            <h3 id="modal-book-title" class="font-serif text-4xl sm:text-5xl tracking-tight"></h3>
+            <p id="modal-book-subtitle" class="mt-2 text-sm font-medium text-stone-500 dark:text-stone-400"></p>
+            <p id="modal-book-desc" class="mt-5 text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed"></p>
+
+            <!-- Colophon Metadata Box -->
+            <div class="mt-6 p-4 rounded-2xl bg-white dark:bg-obsidian border border-stone-200/80 dark:border-stone-800 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <span class="block text-stone-400">Format</span>
+                <span class="font-medium">Digital Edition (PDF)</span>
+              </div>
+              <div>
+                <span class="block text-stone-400">Imprint</span>
+                <span class="font-medium">Kartory / Kart Production</span>
+              </div>
+              <div>
+                <span class="block text-stone-400">Language</span>
+                <span class="font-medium">English</span>
+              </div>
+              <div>
+                <span class="block text-stone-400">License</span>
+                <span class="font-medium">Free Personal Reading</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a id="modal-read-pdf" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian text-xs font-medium hover:opacity-90 transition-opacity">
+              <span>Read Full PDF</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a id="modal-download-pdf" href="#" download class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-stone-300 dark:border-stone-700 text-xs font-medium hover:border-ink dark:hover:border-stone-400 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+            <button id="modal-share-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors">
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-full bg-ink text-vellum dark:bg-stone-100 dark:text-obsidian text-xs font-medium shadow-lg">
+    Copied
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Authentic Kartory Book Catalog (with fallback artwork if offline)
+      const BASE_URL = 'https://kartproduction.github.io/kartory';
+      const books = [
+        {
+          id: 'visual-land',
+          number: '01',
+          title: 'Visual Land',
+          subtitle: 'A Photography & Visual Storytelling Monograph',
+          genre: 'Photography',
+          size: '7.8 MB · PDF',
+          spineColor: 'bg-stone-800 text-stone-100 dark:bg-stone-200 dark:text-stone-900',
+          cover: `${BASE_URL}/images/visual-land.webp`,
+          fallbackCover: 'https://placehold.co/600x800/1c1917/fafaf9?text=Visual+Land',
+          pdf: `${BASE_URL}/files/visual-land.pdf`,
+          description:
+            'A curated visual journey celebrating stillness, natural light, and unspoken landscapes. Visual Land invites the reader to slow down and observe the quiet poetry hidden in everyday surroundings.'
+        },
+        {
+          id: 'silence-in-the-world',
+          number: '02',
+          title: 'Silence in the World',
+          subtitle: 'Reflections on Stillness, Presence & Inner Calm',
+          genre: 'Reflection',
+          size: '2.5 MB · PDF',
+          spineColor: 'bg-stone-200 text-stone-900 dark:bg-stone-800 dark:text-stone-100',
+          cover: `${BASE_URL}/images/silence-in-the-world.webp`,
+          fallbackCover: 'https://placehold.co/600x800/e7e5e4/1c1917?text=Silence+in+the+World',
+          pdf: `${BASE_URL}/files/silence-in-the-world.pdf`,
+          description:
+            'An exploration of quietude in a noisy age. Blending contemplative writing and minimalist visual pacing, Silence in the World examines how moments of pause restore clarity and empathy.'
+        },
+        {
+          id: 'the-kindness-wonderland',
+          number: '03',
+          title: 'The Kindness Wonderland',
+          subtitle: 'An Illustrated Story of Empathy & Imagination',
+          genre: 'Children',
+          size: '6.9 MB · PDF',
+          spineColor: 'bg-amber-900/90 text-amber-50 dark:bg-amber-200 dark:text-stone-900',
+          cover: `${BASE_URL}/images/the-kindness-wonderland.webp`,
+          fallbackCover: 'https://placehold.co/600x800/78350f/fef3c7?text=The+Kindness+Wonderland',
+          pdf: `${BASE_URL}/files/the-kindness-wonderland.pdf`,
+          description:
+            'A warm, imaginative journey through a world shaped by everyday acts of generosity and care — crafted to inspire young readers and families alike.'
+        },
+        {
+          id: 'baby-boy',
+          number: '04',
+          title: 'Baby Boy',
+          subtitle: 'A Tender Keepsake & Illustrated Narrative',
+          genre: 'Children',
+          size: '2.9 MB · PDF',
+          spineColor: 'bg-slate-700 text-slate-50 dark:bg-slate-300 dark:text-slate-900',
+          cover: `${BASE_URL}/images/baby-boy.webp`,
+          fallbackCover: 'https://placehold.co/600x800/334155/f8fafc?text=Baby+Boy',
+          pdf: `${BASE_URL}/files/baby-boy.pdf`,
+          description:
+            'A heartfelt, gentle story celebrating wonder, growth, and family affection — designed with clean typography and soft visual storytelling.'
+        }
+      ];
+
+      // 1. Theme Toggle
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('kartory-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('kartory-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. Mobile Drawer
+      const mobileBtn = document.getElementById('mobile-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // 3. Toast & Clipboard Helper
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2300);
+      }
+
+      function copyToClipboard(text, message) {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast(message || 'Copied to clipboard');
+        } catch (err) {
+          showToast('Copy unavailable');
+        }
+        document.body.removeChild(el);
+      }
+
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyToClipboard('khadanacharya@gmail.com', 'Copied khadanacharya@gmail.com');
+      });
+
+      document.getElementById('copy-phone-btn').addEventListener('click', () => {
+        copyToClipboard('(802) 355-4786', 'Copied (802) 355-4786');
+      });
+
+      // 4. Interactive Hero Featured Book Switcher & Random Book Launcher
+      let heroIndex = 0;
+      const heroBookIndexEl = document.getElementById('hero-book-index');
+      const heroBookCoverEl = document.getElementById('hero-book-cover');
+      const heroBookImgEl = document.getElementById('hero-book-img');
+      const heroBookGenreEl = document.getElementById('hero-book-genre');
+      const heroBookTitleEl = document.getElementById('hero-book-title');
+      const heroBookTaglineEl = document.getElementById('hero-book-tagline');
+
+      function updateHeroBook(idx) {
+        heroIndex = (idx + books.length) % books.length;
+        const book = books[heroIndex];
+        heroBookIndexEl.textContent = `${book.number} / 0${books.length}`;
+        heroBookImgEl.src = book.cover;
+        heroBookImgEl.alt = `${book.title} book cover`;
+        heroBookImgEl.onerror = () => {
+          heroBookImgEl.onerror = null;
+          heroBookImgEl.src = book.fallbackCover;
+        };
+        heroBookGenreEl.textContent = book.genre;
+        heroBookTitleEl.textContent = book.title;
+        heroBookTaglineEl.textContent = book.description;
+      }
+
+      document.getElementById('hero-prev').addEventListener('click', () => updateHeroBook(heroIndex - 1));
+      document.getElementById('hero-next').addEventListener('click', () => updateHeroBook(heroIndex + 1));
+      heroBookCoverEl.addEventListener('click', () => openBookModal(books[heroIndex].id));
+      document.getElementById('hero-read-btn').addEventListener('click', () => openBookModal(books[heroIndex].id));
+
+      document.getElementById('random-book-btn').addEventListener('click', () => {
+        const randomIdx = Math.floor(Math.random() * books.length);
+        updateHeroBook(randomIdx);
+        openBookModal(books[randomIdx].id);
+      });
+
+      updateHeroBook(0);
+
+      // 5. Library Catalog Rendering + Search + Filter
+      const booksGrid = document.getElementById('books-grid');
+      const catalogEmpty = document.getElementById('catalog-empty');
+      const catalogSearch = document.getElementById('catalog-search');
+      let activeGenre = 'all';
+
+      function renderCatalog() {
+        const q = catalogSearch.value.trim().toLowerCase();
+        const filtered = books.filter((b) => {
+          const matchesGenre = activeGenre === 'all' || b.genre === activeGenre;
+          const matchesQuery =
+            !q ||
+            b.title.toLowerCase().includes(q) ||
+            b.subtitle.toLowerCase().includes(q) ||
+            b.description.toLowerCase().includes(q) ||
+            b.genre.toLowerCase().includes(q);
+          return matchesGenre && matchesQuery;
+        });
+
+        booksGrid.innerHTML = filtered
+          .map(
+            (b) => `
+            <article data-book-id="${b.id}" class="book-card group cursor-pointer rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-binding p-6 flex flex-col justify-between transition-all hover:border-stone-400 dark:hover:border-stone-600">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-stone-400 mb-5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-300 font-medium">${b.genre}</span>
+                  <span class="font-mono">${b.number}</span>
+                </div>
+
+                <!-- 3D Book Cover Stage -->
+                <div class="book-stage flex justify-center py-2 mb-6">
+                  <div class="book-jacket relative w-40 aspect-[3/4] rounded-r-xl rounded-l-sm overflow-hidden border border-stone-200/80 dark:border-stone-700/80">
+                    <img src="${b.cover}" alt="${b.title} cover" onerror="this.onerror=null;this.src='${b.fallbackCover}'" class="w-full h-full object-cover" />
+                    <div class="book-spine-crease absolute inset-0 pointer-events-none"></div>
+                  </div>
+                </div>
+
+                <h3 class="font-serif text-2xl tracking-tight group-hover:underline underline-offset-4">${b.title}</h3>
+                <p class="mt-1.5 text-xs text-stone-600 dark:text-stone-400 line-clamp-2 leading-relaxed">
+                  ${b.description}
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
+                <span class="font-mono text-[11px] text-stone-400">${b.size}</span>
+                <span class="font-medium text-ink dark:text-stone-200">Read Edition →</span>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        catalogEmpty.classList.toggle('hidden', filtered.length > 0);
+
+        document.querySelectorAll('.book-card').forEach((card) => {
+          card.addEventListener('click', () => openBookModal(card.dataset.bookId));
+        });
+      }
+
+      document.querySelectorAll('.genre-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGenre = btn.dataset.genre;
+          document.querySelectorAll('.genre-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-ink', 'text-vellum', 'dark:bg-stone-100', 'dark:text-obsidian');
+            b.classList.add('border', 'border-stone-200', 'dark:border-stone-800', 'text-stone-600', 'dark:text-stone-400');
+          });
+          btn.classList.add('active', 'bg-ink', 'text-vellum', 'dark:bg-stone-100', 'dark:text-obsidian');
+          btn.classList.remove('border', 'border-stone-200', 'dark:border-stone-800', 'text-stone-600', 'dark:text-stone-400');
+          renderCatalog();
+        });
+      });
+
+      catalogSearch.addEventListener('input', renderCatalog);
+      renderCatalog();
+
+      // 6. Interactive Tactile Bookshelf Spines
+      const shelfSpines = document.getElementById('shelf-spines');
+      const shelfMeta = document.getElementById('shelf-meta');
+      const shelfTitle = document.getElementById('shelf-title');
+      const shelfDesc = document.getElementById('shelf-desc');
+      const shelfReadOnlineBtn = document.getElementById('shelf-read-online-btn');
+      const shelfDownloadBtn = document.getElementById('shelf-download-btn');
+      let activeShelfBook = books[0];
+
+      function selectShelfBook(book) {
+        activeShelfBook = book;
+        shelfMeta.textContent = `EDITION ${book.number} · ${book.genre.toUpperCase()} · ${book.size}`;
+        shelfTitle.textContent = book.title;
+        shelfDesc.textContent = book.description;
+        shelfReadOnlineBtn.href = book.pdf;
+        shelfDownloadBtn.href = book.pdf;
+
+        document.querySelectorAll('.spine-item').forEach((el) => {
+          const isSelected = el.dataset.id === book.id;
+          el.classList.toggle('sm:-translate-y-4', isSelected);
+          el.classList.toggle('ring-2', isSelected);
+          el.classList.toggle('ring-stone-400', isSelected);
+        });
+      }
+
+      shelfSpines.innerHTML = books
+        .map(
+          (b, i) => `
+          <button type="button" data-id="${b.id}"
+            style="height: ${210 + (i % 2) * 24}px"
+            class="spine-item ${b.spineColor} w-full sm:w-20 rounded-xl px-4 py-4 sm:py-5 flex sm:flex-col items-center justify-between border border-black/10 dark:border-white/10 shadow-md transition-all duration-300 hover:sm:-translate-y-3 focus:outline-none">
+            <span class="text-[11px] font-mono opacity-70">${b.number}</span>
+            <span class="font-serif text-lg sm:text-xl tracking-tight sm:[writing-mode:vertical-rl] sm:rotate-180 truncate max-w-[180px]">
+              ${b.title}
+            </span>
+            <span class="text-[10px] uppercase tracking-widest opacity-65">Kartory</span>
+          </button>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.spine-item').forEach((spine) => {
+        const found = books.find((b) => b.id === spine.dataset.id);
+        spine.addEventListener('click', () => {
+          if (!found) return;
+          selectShelfBook(found);
+          openBookModal(found.id);
+        });
+      });
+
+      document.getElementById('shelf-open-btn').addEventListener('click', () => openBookModal(activeShelfBook.id));
+      selectShelfBook(books[0]);
+
+      // 7. Book Reader & Inspector Modal
+      const bookModal = document.getElementById('book-modal');
+      const modalGenre = document.getElementById('modal-book-genre');
+      const modalSize = document.getElementById('modal-book-size');
+      const modalCover = document.getElementById('modal-book-cover');
+      const modalTitle = document.getElementById('modal-book-title');
+      const modalSubtitle = document.getElementById('modal-book-subtitle');
+      const modalDesc = document.getElementById('modal-book-desc');
+      const modalReadPdf = document.getElementById('modal-read-pdf');
+      const modalDownloadPdf = document.getElementById('modal-download-pdf');
+      let currentModalBook = books[0];
+
+      function openBookModal(bookId) {
+        const book = books.find((b) => b.id === bookId);
+        if (!book) return;
+        currentModalBook = book;
+
+        modalGenre.textContent = book.genre;
+        modalSize.textContent = book.size;
+        modalCover.src = book.cover;
+        modalCover.alt = `${book.title} cover`;
+        modalCover.onerror = () => {
+          modalCover.onerror = null;
+          modalCover.src = book.fallbackCover;
+        };
+        modalTitle.textContent = book.title;
+        modalSubtitle.textContent = book.subtitle;
+        modalDesc.textContent = book.description;
+        modalReadPdf.href = book.pdf;
+        modalDownloadPdf.href = book.pdf;
+
+        bookModal.classList.remove('hidden');
+        bookModal.classList.add('flex');
+      }
+
+      function closeBookModal() {
+        bookModal.classList.add('hidden');
+        bookModal.classList.remove('flex');
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeBookModal);
+      bookModal.addEventListener('click', (e) => {
+        if (e.target === bookModal) closeBookModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !bookModal.classList.contains('hidden')) closeBookModal();
+      });
+
+      document.getElementById('modal-share-btn').addEventListener('click', () => {
+        copyToClipboard(currentModalBook.pdf, `Copied link to ${currentModalBook.title}`);
+      });
+
+      // 8. Contact Form Multi-Provider Composer
+      const kartoryForm = document.getElementById('kartory-contact-form');
+      const kartoryDrawer = document.getElementById('kartory-mail-drawer');
+      let preparedNote = '';
+
+      if (kartoryForm) {
+        kartoryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('reader-name').value.trim();
+          const email = document.getElementById('reader-email').value.trim();
+          const topic = document.getElementById('reader-subject').value;
+          const message = document.getElementById('reader-message').value.trim();
+
+          const recipient = 'khadanacharya@gmail.com';
+          const subject = `Kartory — ${topic} (${name})`;
+          const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`;
+          preparedNote = `To: ${recipient}\nSubject: ${subject}\n\n${body}`;
+
+          const encSub = encodeURIComponent(subject);
+          const encBody = encodeURIComponent(body);
+          const mailtoUrl = `mailto:${recipient}?subject=${encSub}&body=${encBody}`;
+
+          document.getElementById('k-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encSub}&body=${encBody}`;
+          document.getElementById('k-outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?to=${recipient}&subject=${encSub}&body=${encBody}`;
+          document.getElementById('k-yahoo').href = `https://compose.mail.yahoo.com/?to=${recipient}&subject=${encSub}&body=${encBody}`;
+          document.getElementById('k-default').href = mailtoUrl;
+
+          kartoryDrawer.classList.remove('hidden');
+          showToast('Message ready — choose your email client');
+          window.location.href = mailtoUrl;
+        });
+
+        document.getElementById('k-copy-msg').addEventListener('click', () => {
+          if (preparedNote) copyToClipboard(preparedNote, 'Copied formatted message');
+        });
+      }
+
+      // 10. Scroll Reveal Observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((sec) => observer.observe(sec));
+    })();
+  </script>
+  <script>
+    document.querySelectorAll('.yr[data-start]').forEach(function (el) {
+      var start = el.dataset.start, now = new Date().getFullYear();
+      el.textContent = start == now ? now : start + '–' + now;
+    });
+  </script>
 </body>
 </html>
